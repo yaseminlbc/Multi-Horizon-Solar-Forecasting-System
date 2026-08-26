@@ -1,6 +1,6 @@
 # Multi-Horizon Solar Forecasting System
 
-Explainable AI (XAI) based solar power forecasting and decision support system, built as a Computer Engineering graduation project (Istanbul Arel University).
+Explainable AI (XAI) based solar power forecasting and decision support system, built as a Computer Engineering - Interdisciplinary Project Lesson's project (Istanbul Arel University).
 
 📄 **[Read the full thesis report (PDF)](report/Thesis_Report.pdf)**
 
