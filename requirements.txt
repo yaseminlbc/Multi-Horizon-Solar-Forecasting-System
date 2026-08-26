@@ -1,0 +1,24 @@
+# Güneş Enerjisi Üretim Tahmini MVP'si — Python bağımlılıkları.
+# Kurulum: pip install -r requirements.txt
+
+# Veri işleme
+pandas==2.2.3
+numpy==2.4.6
+
+# Modelleme
+xgboost==3.2.0
+scikit-learn==1.8.0
+
+# Açıklanabilirlik (XAI)
+shap==0.51.0
+matplotlib==3.10.7
+
+# Clear Sky GHI (astronomik/teorik güneş ışınımı) hesaplaması
+pvlib==0.15.2
+
+# Gün öncesi (day-ahead) hava durumu tahmini için HTTP istemcisi
+requests==2.32.5
+
+# Backend API
+fastapi==0.136.3
+uvicorn==0.48.0

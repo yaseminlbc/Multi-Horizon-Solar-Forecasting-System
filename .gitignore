@@ -1,0 +1,7 @@
+.claude/
+node_modules/
+__pycache__/
+.env
+venv/
+*.csv
+data/*.csv

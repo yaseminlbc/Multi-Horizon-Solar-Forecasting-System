@@ -1,0 +1,435 @@
+%A sample thesis file for undergraduate students
+%T.C. Istanbul Arel University
+%Computer Engineering & Software Engineering
+\documentclass[12pt]{report}
+\usepackage{arel_tez}
+\usepackage[top= 1cm, bottom= 2.54cm, left= 3.17cm, right= 3.17cm]{geometry}
+
+\usepackage[utf8]{inputenc}   % For pdflatex
+
+%%%% arel_tez.sty hardcodes the Turkish heading "İngilizce Özet" inside the
+%%%% \abstract environment itself (not via a renamable caption macro), so it
+%%%% must be overridden here to keep the whole report in English. %%%%
+\makeatletter
+\renewenvironment*{abstract}
+{
+	\begin{center}
+		{\@ingilizcebaslik} \\
+		\vspace{1cm}
+		{\centering \large \bfseries Abstract}
+		\vspace{9pt}
+	\end{center}
+	\begingroup
+}
+{\par\endgroup\newpage}
+\makeatother
+
+%%%% arel_tez.sty also hardcodes the cover page (\maketitle) entirely in
+%%%% Turkish. Overridden here with an English cover page, keeping the same
+%%%% layout/spacing as the class so the page still matches university
+%%%% formatting expectations. %%%%
+\makeatletter
+\renewcommand*{\maketitle}%
+{
+			\begin{titlepage}
+
+			\begin{center}
+			\mbox{}
+			{\bf REPUBLIC OF TURKEY}\\
+			{\bf  ISTANBUL AREL UNIVERSITY}\\
+			{\bf  FACULTY OF ENGINEERING}\\
+			{\bf  DEPARTMENT OF COMPUTER ENGINEERING}\\
+			\vfill
+			\begin{figure}[h]
+				\centering
+				\includegraphics[width=0.3\linewidth]{logo}
+			\end{figure}
+
+
+
+			{\vspace{2cm}}
+			{\bf \Large \@baslik}\\
+			\vfill
+			\textbf{} \\
+			{\@ogrenciadi \\ (\@ogrencino})\\
+			\vfill
+			\textbf{Advisor:} \\
+			{\@danisman}\\
+			\vfill
+			\vfill
+			{Istanbul, \@mezuniyetyili} \\
+			\vspace{.01\textheight}
+			\mbox{}
+		\end{center}
+		\setcounter{page}{1}
+		\end{titlepage}
+		\setcounter{page}{2}
+
+	}
+\makeatother
+
+
+
+
+%%%% Tanımlamalar %%%%
+
+\derece{Bachelor of Science}
+\departman{Computer Engineering}
+\mezuniyetyili{August 2026}
+\ogrenciadi{Yasemin LEBLEBİCİ}
+\ogrencino{210303014}
+\baslik{EXPLAINABLE AI BASED SOLAR ENERGY FORECASTING AND DECISION SUPPORT SYSTEM}
+\ingilizcebaslik{EXPLAINABLE AI BASED SOLAR ENERGY FORECASTING AND DECISION SUPPORT SYSTEM}
+\danisman{Asst. Prof. Dr. Mert YAĞCIOĞLU}
+
+
+\begin{document}
+
+%%%% Force English front-matter/section names (class defaults to Turkish) %%%%
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\bibname}{References}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\chaptername}{Chapter}
+\renewcommand{\appendixname}{Appendix}
+
+\setstretch{1.4}
+\maketitle
+
+\begin{preliminary}
+
+\newpage
+
+%%%%%%% Türkçe ÖZET %%%%%%%
+\begin{ozet}
+	Yenilenebilir enerji kaynaklarının elektrik şebekelerine entegrasyonu arttıkça, güneş enerjisi santrallerinin üretim miktarının doğru bir şekilde tahmin edilmesi, şebeke dengesi, enerji ticareti ve operasyonel planlama açısından kritik önem kazanmaktadır. Bu çalışmada, biri kısa vadeli anlık takip (nowcasting), diğeri 48 saatlik ileri yönlü planlama (day-ahead) olmak üzere iki farklı ufuk için ayrı ayrı eğitilen XGBoost modellerinden oluşan \textbf{Çoklu Ufuklu (Multi-Horizon)} bir tahmin mimarisine sahip, Açıklanabilir Yapay Zeka (XAI) tabanlı bir Karar Destek Sistemi geliştirilmiştir.
+
+	Sistemin arka uç (backend) katmanı Python programlama dili ile geliştirilmiş olup; API servisleri FastAPI çatısı kullanılarak sunulmuş, veri işleme adımlarında Pandas kütüphanesinden yararlanılmış ve her iki ufuk için de Gradient Boosting ailesinden XGBoost algoritması tercih edilmiştir. Kısa vadeli nowcasting modeli, sahanın yakın geçmişteki gerçek üretim değerlerinden (gecikme/lag ve hareketli ortalama özellikleri) beslenirken; 48 saatlik day-ahead modeli, tahmin anında gerçek üretim verisi mevcut olmadığından, döngüsel zaman özellikleri ve Open-Meteo hava durumu tahminlerinin yanı sıra, \texttt{pvlib} kütüphanesinin Ineichen modeliyle her sahanın koordinatlarına göre hesaplanan deterministik \textbf{Açık Gökyüzü Işınımı (Clear Sky GHI)} özelliği ve yalnızca hava durumu verisinden türetilen hareketli ortalama/eğilim (weather trend) özellikleriyle genişletilmiş, sızıntısız 33 özellikli bir sete dayanmaktadır. Modelin karar mekanizmasını şeffaflaştırmak amacıyla SHAP (SHapley Additive exPlanations) yöntemi entegre edilmiş; böylece nowcasting modelinin tahminlerinde hangi değişkenin ne yönde ve ne ölçüde etkili olduğu hem global hem de örnek bazında (waterfall) görselleştirilebilmektedir. Ön uç (frontend) katmanı ise React.js ve Vite kullanılarak geliştirilmiş, arayüz tasarımında Tailwind CSS, veri görselleştirmesinde Recharts kütüphanesi kullanılmış ve i18n desteği ile çoklu dil (Türkçe/İngilizce) özelliği sağlanmıştır. Sistem, gerçek zamanlı API entegrasyonu, geçmiş veri raporlama modülü ve B2B SaaS mimarisine uygun bir gösterge paneli (dashboard) ile bütünleşik bir yapıda sunulmaktadır.
+
+	Yapılan deneysel çalışmalar sonucunda, geçmiş üretim verisine erişebilen kısa vadeli nowcasting modeli test veri kümesi üzerinde 0.96 R\textsuperscript{2} (RMSE=1.85, MAE=0.55) skoru elde ederek yüksek doğrulukta bir performans sergilemiştir. Yalnızca dışsal (exogenous) hava durumu tahminine dayanan 48 saatlik day-ahead modeli ise, Clear Sky GHI ve hava durumu eğilim özelliklerinin eklenmesi ve aşırı öğrenmeyi (overfitting) önlemek için ağaç derinliğinin (max\_depth) 6'dan 4'e düşürülüp L1/L2 regülarizasyonu (reg\_alpha, reg\_lambda) uygulanmasıyla, 0.2658 olan başlangıç R\textsuperscript{2} değerinden 0.3041'e (RMSE=8.1851, MAE=3.3760) yükseltilmiştir (\%14'lük göreli iyileşme). Feature importance sıralamasında Clear Sky GHI'nin ilk sıraya yerleşmesi, fiziksel/astronomik sınırların makine öğrenmesi modellerine dahil edilmesinin önemini somut olarak ortaya koymaktadır. Kalan performans farkı, yerel sensör/geçmiş üretim verisinin (lag) tahmin gücünü ve uzun vadeli, tamamen dışsal veriye dayalı tahminlerdeki meteorolojik belirsizliğin etkisini şeffaf bir şekilde ortaya koymaktadır. Elde edilen bulgular, önerilen sistemin hem tahmin doğruluğu hem de karar açıklanabilirliği açısından güneş enerjisi santrali operatörlerine somut fayda sağlayabilecek pratik bir çözüm olduğunu; aynı zamanda farklı tahmin ufuklarının doğasında var olan zorlukları dürüstçe raporlayan bilimsel bir yaklaşım sunduğunu göstermektedir.
+
+	\textbf{Anahtar Kelimeler:} Güneş Enerjisi Tahmini, Çoklu Ufuklu Tahmin, Açıklanabilir Yapay Zeka, XAI, SHAP, XGBoost, Karar Destek Sistemi, Zaman Serisi Tahmini
+\end{ozet}
+
+
+%%%%%% İngilizce ÖZET %%%%%%%
+\begin{abstract}
+	As the share of renewable energy sources in electrical grids continues to grow, accurately forecasting the power output of solar plants has become critical for grid balancing, energy trading, and operational planning. This study presents the design and implementation of a \textbf{Multi-Horizon Forecasting System}: an Explainable Artificial Intelligence (XAI) based Decision Support System that combines two independently trained XGBoost models -- a short-term \emph{nowcasting} model and a 48-hour-ahead \emph{day-ahead} planning model -- while also explaining the reasoning behind the nowcasting model's predictions to plant operators.
+
+	The backend of the system was developed in Python, with API services exposed through the FastAPI framework and data preprocessing performed with the Pandas library. Both forecasting models use XGBoost gradient boosting due to its strong performance on structured, tabular meteorological data, but differ substantially in features and training configuration: the nowcasting model is trained on the plant's own recent generation history (lag and rolling-mean features) together with weather and cyclical time features, whereas the day-ahead model deliberately excludes all lag/rolling features -- since no real generation history is available 48 hours in advance -- and instead relies on a 33-feature, leakage-free set combining cyclical time encodings, real-time Open-Meteo weather variables (temperature, apparent temperature, dew point, relative humidity, wind speed, and wind direction), a deterministic \emph{Clear Sky GHI} feature computed with the \texttt{pvlib} library's Ineichen model from each site's geographic coordinates, and weather-only rolling-mean and trend features that capture short-term meteorological momentum. To make the nowcasting model's decision process transparent, the SHAP (SHapley Additive exPlanations) framework was integrated into the pipeline, enabling the visualization of the direction and magnitude of each feature's contribution to individual predictions. The frontend was built with React.js and Vite, styled with Tailwind CSS, and equipped with the Recharts library for interactive data visualization, along with i18n-based multi-language support (Turkish/English). The overall solution combines real-time API integration, historical data reporting, and a dashboard interface designed according to B2B SaaS principles, making it suitable for deployment as a service for multiple solar plant operators.
+
+	Experimental results reveal a pronounced, but narrowing, performance gap between the two forecasting horizons. The short-term nowcasting model, which has access to recent generation history, achieved a coefficient of determination (R\textsuperscript{2}) of 0.96 (RMSE = 1.85, MAE = 0.55) on the held-out test set, demonstrating high predictive accuracy. The 48-hour day-ahead model, evaluated using the same methodology but relying exclusively on exogenous weather forecasts with no access to recent generation data, was improved from an initial R\textsuperscript{2} of 0.2658 to R\textsuperscript{2} = 0.3041 (RMSE = 8.1851, MAE = 3.3760) -- a 14\% relative gain -- through the addition of the Clear Sky GHI and weather-trend features together with a regularized training configuration (reduced tree depth and L1/L2 regularization) that was required to counteract the overfitting these additional features initially introduced. This remaining gap is not treated as a shortcoming to be hidden, but as an important and transparently reported finding: it quantifies how much of the nowcasting model's accuracy is attributable to short-term persistence in the generation signal itself, and highlights the genuine difficulty -- and meteorological uncertainty -- inherent to long-horizon, purely weather-driven solar forecasting. These results indicate that the proposed system offers a practical and scientifically honest decision support tool for solar plant operators, combining strong short-term forecasting performance with model transparency through explainable AI, while clearly delineating the current limits of longer-horizon planning.
+
+	\textbf{Keywords:} Solar Power Forecasting, Multi-Horizon Forecasting, Explainable Artificial Intelligence, XAI, SHAP, XGBoost, Decision Support System, Time Series Forecasting
+\end{abstract}
+
+
+%%%%%%%%%%BU BÖLGEDE DEĞİŞİKLİK YAPMAYIN%%%%%%%%%%%%%%%
+%Add Table of Contents
+\setstretch{1.0}
+\tableofcontents
+
+%Add List of Figures
+\listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}%
+
+%Add List of Table
+\listoftables
+\addcontentsline{toc}{chapter}{\listtablename}%
+
+
+\end{preliminary}
+\setstretch{1.5}
+
+
+%%%%%TEZ BURADAN BAŞLIYOR%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Introduction}
+
+\section{Background and Motivation}
+
+The global energy sector is undergoing a rapid transition towards renewable sources, with solar photovoltaic (PV) energy playing a leading role in this transformation due to its scalability, decreasing installation costs, and environmental benefits. However, unlike conventional power plants, solar power generation is inherently intermittent and highly dependent on weather conditions such as solar irradiance, cloud cover, and ambient temperature -- factors that are, at best, only partially and indirectly captured by the ground-level meteorological variables (temperature, humidity, wind) that are practically obtainable from a free weather API such as Open-Meteo. This variability, together with the limited weather signal available in practice, creates significant challenges for grid operators, energy traders, and plant managers who must balance electricity supply and demand in real time.
+
+Accurate short- and medium-term solar power forecasting is therefore essential for efficient grid integration, optimal energy storage management, and profitable participation in energy markets. Traditional forecasting approaches, ranging from simple persistence models to statistical time-series methods, often struggle to capture the complex, non-linear relationships between meteorological variables and power output. In recent years, machine learning methods -- and particularly gradient boosting algorithms such as XGBoost -- have demonstrated superior performance in this domain due to their ability to model non-linear interactions among numerous input features \cite{das2018forecasting, voyant2017machine}.
+
+Despite these accuracy improvements, a critical barrier to the adoption of machine learning models in operational energy environments is their "black-box" nature. Plant operators and decision-makers are often reluctant to fully trust a forecast when they cannot understand which factors drove a particular prediction. This has motivated the emergence of Explainable Artificial Intelligence (XAI) as a research field aimed at making the decision processes of complex models interpretable to human users \cite{adadi2018peeking, gunning2019xai}. Among the various XAI techniques proposed in the literature, SHapley Additive exPlanations (SHAP) has become one of the most widely adopted methods due to its strong theoretical grounding in cooperative game theory and its ability to provide both global and local (instance-level) explanations \cite{lundberg2017unified}.
+
+\section{Problem Statement}
+
+Existing commercial and academic solar forecasting tools generally focus exclusively on maximizing predictive accuracy, with little to no attention given to explaining the reasoning behind individual forecasts. This creates a gap between what data scientists can build and what operators can actually trust and act upon. There is a clear need for a system that not only forecasts solar power generation with high accuracy, but also communicates, in an accessible and visual manner, why the model produced a given forecast for a given time window.
+
+\section{Aim and Objectives}
+
+The aim of this project is to design, implement, and evaluate an end-to-end, \textbf{Multi-Horizon} Explainable AI Based Solar Energy Forecasting and Decision Support System that:
+
+\begin{itemize}
+	\item Forecasts solar power generation at two complementary horizons: a short-term \emph{nowcasting} horizon that leverages the plant's own recent generation history, and a 48-hour \emph{day-ahead} horizon driven entirely by real-time, freely available weather forecasts obtained from the Open-Meteo API;
+	\item Employs high-performance XGBoost regression models, trained separately for each horizon on historical meteorological and generation data, with feature sets tailored to what is actually available at prediction time for that horizon;
+	\item Integrates SHAP-based explainability to reveal which meteorological and historical factors contributed most, and in which direction, to the nowcasting model's predictions;
+	\item Presents forecasts, historical performance reports, and model explanations through an intuitive, multi-language, B2B-oriented web dashboard;
+	\item Is architected as a scalable, API-driven system suitable for adoption by multiple solar plant operators (Software-as-a-Service model);
+	\item Transparently quantifies and discusses the accuracy trade-off between the two forecasting horizons, rather than presenting a single, potentially misleading headline metric.
+\end{itemize}
+
+\section{Scope and Limitations}
+
+The scope of this project covers the full pipeline from raw weather and generation data acquisition to the presentation of explainable, multi-horizon forecasts on a web-based dashboard. Both forecasting models are trained and evaluated using historical weather and solar generation data, and their performance is assessed using standard regression metrics ($R^{2}$, RMSE, MAE) under a strict chronological train/test split to avoid target leakage. The study is limited to weather-driven, historical-generation-driven, and astronomically-derived (clear-sky) forecasting features; site-specific factors such as panel degradation, soiling, or shading from nearby structures are not modeled explicitly. Furthermore, the system currently targets a proof-of-concept deployment scenario rather than a fully production-hardened, multi-tenant commercial release.
+
+\section{Thesis Structure}
+
+The remainder of this report is organized as follows. Chapter~2 reviews the relevant literature on solar power forecasting methods and explainable artificial intelligence. Chapter~3 describes the methodology and implementation of the proposed system, including its architecture, tools, and the design of both the forecasting engine and the dashboard interface. Chapter~4 presents the experimental results and discusses their implications in comparison with related work. Finally, Chapter~5 concludes the report and outlines directions for future work.
+
+
+\chapter{Literature Review}
+
+\section{Solar Power Forecasting Methods}
+
+Solar power forecasting has been studied extensively in the renewable energy literature, with approaches ranging from purely physical models to statistical and machine learning-based methods. Antonanzas et al. \cite{antonanzas2016review} provide a comprehensive review of photovoltaic power forecasting techniques, categorizing them into physical, statistical, and artificial intelligence-based approaches, and highlighting that hybrid and machine learning methods generally outperform purely statistical models for short- and medium-term horizons. Similarly, Das et al. \cite{das2018forecasting} review model optimization strategies for photovoltaic power forecasting and emphasize the growing dominance of ensemble learning methods, such as random forests and gradient boosting, over classical linear regression approaches.
+
+Voyant et al. \cite{voyant2017machine} conducted an extensive review of machine learning methods applied to solar radiation forecasting, comparing artificial neural networks, support vector machines, and ensemble methods, and concluding that no single algorithm consistently dominates across all forecast horizons and climate conditions -- a finding that motivates careful, application-specific model selection.
+
+More recently, deep learning approaches have also been explored for solar forecasting tasks. Gensler et al. \cite{gensler2016deep} compared several deep learning architectures -- including deep belief networks, autoencoders, and Long Short-Term Memory (LSTM) networks -- against a standard multilayer perceptron and a physical forecasting model across 21 solar power plants, and found that the deep learning-based models achieved lower forecasting error than both baselines, albeit at the cost of substantially higher training complexity and reduced interpretability compared to tree-based ensemble methods.
+
+\section{Gradient Boosting and XGBoost}
+
+Among ensemble learning techniques, gradient boosting has proven particularly effective for structured, tabular data such as the meteorological time-series used in solar forecasting. Chen and Guestrin \cite{chen2016xgboost} introduced XGBoost, a scalable and regularized implementation of gradient boosted decision trees, which has since become a de facto standard in applied machine learning competitions and industrial forecasting systems due to its high predictive accuracy, built-in regularization, and computational efficiency. Building directly on this foundation, Phan et al. \cite{phan2021xgboost} applied XGBoost together with numerical weather prediction (NWP) data to one-hour-ahead solar power forecasting and reported that the resulting model achieved higher accuracy and better responsiveness to changing weather conditions than the alternative models considered in their study. These findings directly support the choice of XGBoost, combined with NWP-derived weather features from Open-Meteo, as the forecasting engine developed in this project.
+
+\section{Explainable Artificial Intelligence (XAI)}
+
+While ensemble and deep learning models offer high predictive accuracy, they are frequently criticized for their lack of transparency. Gunning and Aha \cite{gunning2019xai} describe the motivation behind DARPA's XAI program, arguing that as AI systems are deployed in high-stakes decision-making contexts, users require explanations they can trust and act upon, not merely accurate predictions. Adadi and Berrada \cite{adadi2018peeking} present a broad survey of XAI techniques, classifying them by scope (global versus local), model-dependency (model-specific versus model-agnostic), and stage of application, and identify feature-attribution methods as among the most practically useful for domain experts without a machine learning background.
+
+Two model-agnostic explanation techniques have become particularly influential in this space. Ribeiro et al. \cite{ribeiro2016why} introduced LIME (Local Interpretable Model-agnostic Explanations), which approximates the local decision boundary of any classifier with an interpretable surrogate model. Building on this line of work, Lundberg and Lee \cite{lundberg2017unified} proposed SHAP, a unified framework grounded in cooperative game theory (Shapley values) that provides consistent and locally accurate feature attributions for any machine learning model. Owing to its strong theoretical guarantees and its ability to generate both global feature-importance summaries and per-instance "waterfall" explanations, SHAP was selected as the explainability engine for the present system.
+
+\section{Explainability in the Energy Domain}
+
+The application of XAI techniques specifically within energy systems is a comparatively recent but rapidly growing research direction. Machlev et al. \cite{machlev2022explainable} review the use of XAI techniques across various power system applications, including load forecasting, fault diagnosis, and renewable energy generation forecasting, and note that explainability is increasingly viewed as a prerequisite for operator trust and regulatory acceptance of AI-driven energy management tools. This observation directly motivates the integration of SHAP-based explanations into the operator-facing dashboard developed in the present project, rather than treating explainability as an optional, after-the-fact analysis step.
+
+\section{Positioning of the Present Work}
+
+While the reviewed literature demonstrates strong individual progress in either (a) accurate solar power forecasting or (b) generic explainable AI techniques, relatively few studies combine both aspects into a single, deployable, operator-facing decision support system, and fewer still explicitly separate and compare a short-horizon nowcasting task from a long-horizon, purely weather-driven forecasting task. The present work addresses this gap by pairing an XGBoost-based short-term nowcasting engine, explained through SHAP-based local explanations, with a separately-trained 48-hour day-ahead XGBoost model, and by embedding both within a real-time, multi-language, B2B SaaS dashboard -- thereby bridging the gap between forecasting accuracy, operational trust, and honest reporting of horizon-dependent performance limits.
+
+
+\chapter{Methodology and Implementation}
+
+\section{Tools and Technologies Used}
+
+The system was developed using a modern, decoupled client-server architecture. Table~\ref{tab:tech_stack} summarizes the main technologies used in the backend and frontend layers of the project.
+
+\begin{table}[h]
+\centering
+\caption{Technology stack used in the development of the system}
+\label{tab:tech_stack}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\hline
+Backend & Python & Core programming language \\
+Backend & FastAPI & REST API framework \\
+Backend & XGBoost & Machine learning forecasting model \\
+Backend & Pandas & Data preprocessing and feature engineering \\
+Backend & Open-Meteo API & Real-time weather data source \\
+Backend & SHAP & Model explainability \\
+Frontend & React.js & User interface framework \\
+Frontend & Vite & Build tool and development server \\
+Frontend & Tailwind CSS & UI styling \\
+Frontend & Recharts & Data visualization / charting \\
+Frontend & i18n & Multi-language support (TR/EN) \\
+\hline
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:tech_stack}, the backend layer is entirely implemented in Python. FastAPI was chosen for its asynchronous request handling, automatic OpenAPI documentation generation, and low latency, which are essential for a system that must serve near-real-time forecasts to a web dashboard. Pandas was used extensively for cleaning, resampling, and engineering features from the raw generation and weather time-series, including lagged and rolling-mean values of the plant's own power output (used only by the nowcasting model) and cyclical encodings of time-of-day, day-of-month, month, and day-of-week. XGBoost was selected as the forecasting algorithm due to its demonstrated effectiveness on tabular meteorological data, as discussed in Chapter~2, and its native compatibility with SHAP for explainability.
+
+On the client side, React.js combined with Vite provided a fast development workflow and an efficient, component-based architecture for the dashboard. Tailwind CSS was used to implement a consistent and responsive design system, while Recharts enabled the interactive visualization of forecast curves, historical performance, and SHAP explanation plots. Finally, i18n was integrated to allow the dashboard to be used in both Turkish and English, supporting the system's positioning as a B2B product usable across different markets.
+
+\section{System Workflow}
+\label{sec:workflow-ref}
+
+The overall operational flow of the system, illustrated in Figure~\ref{fig:flowchart}, is organized into two distinct pipelines that run on different cadences. The \emph{offline training and explainability pipeline} merges the historical generation and weather CSV files, aligns them to 15-minute intervals, trains the nowcasting model (with lag/rolling features) and separately the day-ahead model (without them), and runs the SHAP explainer against the nowcasting model's test set to produce the summary and waterfall plots. The \emph{live inference and serving pipeline} is triggered on a schedule (or on demand): it fetches the latest 48-hour hourly weather forecast for the plant's coordinates from Open-Meteo, resamples it to 15-minute intervals, feeds it through the already-trained day-ahead model to produce the forecast written to \texttt{tomorrow\_forecast.csv}, and separately aggregates the historical processed dataset into a daily summary for reporting. The FastAPI backend does not call any of these scripts synchronously per request; it simply reads the most recently generated CSV/JSON artifacts and the SHAP images from disk and serves them to the React-based dashboard, keeping the live API layer fast and decoupled from potentially slow external calls or model retraining.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth, height=0.8\textheight, keepaspectratio]{flowchart.png}
+\caption{Overall system workflow: offline training/explainability pipeline (top) and live inference/serving pipeline (bottom)}
+\label{fig:flowchart}
+\end{figure}
+
+\section{System Architecture}
+
+The system follows a decoupled, file-artifact-based architecture, as depicted in Figure~\ref{fig:architecture}. The React/Vite-based frontend communicates with the FastAPI backend (\texttt{api.py}) exclusively through a RESTful JSON API exposing three endpoints -- \texttt{/api/forecast}, \texttt{/api/metrics}, and \texttt{/api/reports} -- plus a \texttt{/static} mount that serves the SHAP images. Rather than a conventional database, the current MVP deliberately uses lightweight, inspectable CSV and JSON files (\texttt{processed\_data.csv}, \texttt{daily\_summary.csv}, \texttt{tomorrow\_forecast.csv}, \texttt{xgb\_model.json}, \texttt{day\_ahead\_model.json}) as its persistence layer, written by a set of offline/scheduled Python scripts (\texttt{data\_pipeline.py}, \texttt{xgboost\_predictor.py}, \texttt{train\_day\_ahead.py}, \texttt{xai\_explainer.py}, \texttt{predict\_tomorrow.py}) and simply read by the API at request time. Only \texttt{predict\_tomorrow.py} talks to the external Open-Meteo service; the FastAPI process itself never calls it directly. This separation of concerns allows the forecasting engines to be retrained or the weather-fetching job to be rescheduled independently of the user-facing API and dashboard, which is a reasonable first step towards a system intended to eventually operate under a B2B SaaS delivery model serving multiple solar plant clients, while keeping the MVP simple enough to fully inspect and debug.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth, height=0.8\textheight, keepaspectratio]{system_architecture.png}
+\caption{High-level system architecture showing the interaction between the frontend, backend, machine learning module, and external weather API}
+\label{fig:architecture}
+\end{figure}
+
+\section{Data Model and UML Class Diagram}
+
+Although the implementation is script-based rather than strictly object-oriented, the data flowing through the pipeline follows a clear conceptual entity model, derived directly from the schema of the underlying dataset (\texttt{CampusKey}/\texttt{SiteKey}-indexed generation and weather records, consistent with the UNISOLAR multi-campus structure described in Section~\ref{sec:dataset-ref}). Figure~\ref{fig:uml} presents the UML class diagram describing these entities: a \texttt{Campus} groups one or more \texttt{Site}s and has its own weather observations; each \texttt{Site} produces a time-series of \texttt{GenerationRecord}s; \texttt{WeatherObservation} and \texttt{GenerationRecord} rows are merged and feature-engineered into \texttt{ProcessedRecord}s, which in turn train the \texttt{NowcastingModel} (evaluated by \texttt{ModelMetrics} and explained by \texttt{SHAPExplanation}) and, using a reduced feature subset, the \texttt{DayAheadModel}. At inference time, a \texttt{WeatherForecast} (fetched from Open-Meteo) is combined with the trained \texttt{DayAheadModel} to produce \texttt{ForecastResult} rows. This separation allows each model to be retrained independently as new data arrives, without altering the other model's logic or the API layer that serves both.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth, height=0.8\textheight, keepaspectratio]{uml_class.png}
+\caption{UML class diagram of the core backend entities and their relationships}
+\label{fig:uml}
+\end{figure}
+
+\section{Training Dataset}
+\label{sec:dataset-ref}
+
+To train and validate both forecasting models, historical photovoltaic generation data was required in addition to the real-time weather forecasts supplied by Open-Meteo at inference time. For this purpose, the system uses the UNISOLAR dataset published by Wimalaratne et al. \cite{wimalaratne2022unisolar}, an open dataset of photovoltaic solar energy generation collected across a large multi-campus university setting. Concretely, the pipeline consumes two of the dataset's files: \texttt{Solar\_Energy\_Generation.csv} (15-minute generation records indexed by \texttt{CampusKey}/\texttt{SiteKey}) and \texttt{Weather\_Data\_reordered\_all.csv} (campus-level weather observations -- air temperature, apparent temperature, dew point, relative humidity, wind speed, and wind direction). These are merged on \texttt{CampusKey} and \texttt{Timestamp}, aligned to a strict 15-minute frequency, missing values are filled via time-based interpolation, and generation values during night hours are physically constrained to zero, producing the cleaned \texttt{processed\_data.csv} used to construct the feature-target pairs for the nowcasting model described in Section~\ref{sec:forecasting-model-ref}. The dataset is publicly available through Kaggle\footnote{\url{https://www.kaggle.com/datasets/cdaclab/unisolar}}, which allowed it to be integrated directly into the project's data preprocessing pipeline.
+
+\section{Forecasting Model: A Multi-Horizon (Dual-Model) Architecture}
+\label{sec:forecasting-model-ref}
+
+Rather than relying on a single model to serve every use case, the system deliberately trains and maintains \textbf{two separate XGBoost regressors}, each tailored to what information is genuinely available at the moment the forecast is needed. This design choice is central to the scientific integrity of the system: a single model trained with access to recent generation history and then blindly applied to a 48-hour-ahead scenario (where that history does not exist) would silently degrade or, worse, be trained in a way that leaks future information into the past. The two models are described below.
+
+\paragraph{Nowcasting model (short-term horizon).}
+The nowcasting model targets the next 15-minute period and is formulated as a supervised regression problem in which a feature vector $x$ -- comprising weather variables (air temperature, apparent temperature, dew point, relative humidity, wind speed, wind direction), cyclical time-of-day/month/day-of-week encodings, and, crucially, \emph{lag and rolling-mean features} derived from the plant's own recent power output (15-minute, 1-hour, and 24-hour lags; 1-hour and 3-hour rolling means) -- is mapped to the corresponding solar power output $y$. Because this model has direct access to how much power the plant was producing moments earlier, it can exploit the strong short-term persistence that is characteristic of solar generation time-series.
+
+\paragraph{Day-ahead model (48-hour horizon).}
+The day-ahead model targets the full 48-hour planning horizon required by grid operators and energy traders. At the moment such a forecast is needed, no real generation data exists for the target period -- only a weather forecast does. Consequently, \emph{all lag and rolling features derived from the target variable are deliberately excluded} from this model's feature set. This is not an oversight but a design requirement: including power-based lag features here would be structurally impossible in a live deployment (the values simply would not exist yet) and, if approximated during training using future-adjacent data, would constitute data leakage that inflates offline accuracy while being unusable in production.
+
+To compensate for the loss of the lag signal without reintroducing leakage, the day-ahead feature set was deliberately engineered around two leakage-free, physically-motivated feature groups, expanding it from an initial 14 features (cyclical time encodings and raw weather variables only) to 33:
+\begin{itemize}
+	\item \textbf{Clear Sky GHI.} Using the \texttt{pvlib} library's Ineichen clear-sky model, a deterministic, astronomically-derived Global Horizontal Irradiance value is computed for each timestamp from the site's own latitude and longitude (obtained per campus from \texttt{Solar\_Site\_Details.csv}, or a default location when unavailable). This feature encodes exactly how much solar radiation is theoretically achievable at that place and time under a cloudless sky -- information derivable purely from solar geometry, with no dependency on any generation or weather observation, and therefore introduces no leakage of any kind.
+	\item \textbf{Weather-trend features.} Rolling means (3-hour and 6-hour windows) and a 1-hour trend (first difference) are computed for every weather variable, capturing short-term meteorological momentum (e.g., a rapidly cooling or clouding-over sky). Critically, these are derived exclusively from the weather columns, never from the target power variable, and -- because the entire 48-hour weather forecast horizon is already known at prediction time (see Section~\ref{sec:workflow-ref}) -- computing them requires no information that would be unavailable in a live deployment.
+\end{itemize}
+
+\noindent The same feature engineering is applied consistently by \texttt{predict\_tomorrow.py} to the live 48-hour Open-Meteo forecast before inference, ensuring training/serving parity.
+
+Both models were trained using a strict \emph{chronological} train/test split (80\%/20\%) that preserves temporal ordering and prevents information from later time periods leaking into training, and both share the same base XGBoost configuration (300 estimators, learning rate 0.05, subsampling 0.8, column subsampling 0.8). Beyond this shared base, the two models are trained by architecturally separate functions (\texttt{train\_model} for the nowcasting model and \texttt{train\_day\_ahead\_model} for the day-ahead model) with deliberately different regularization: the nowcasting model retains its original, unregularized configuration (maximum tree depth 6) to avoid disturbing its already strong performance, whereas the day-ahead model uses a reduced maximum tree depth of 4 together with L1 and L2 regularization ($\text{reg\_alpha}=0.5$, $\text{reg\_lambda}=3.0$). This divergence was itself an empirical finding: an initial version of the 33-feature day-ahead model, trained with the nowcasting model's unregularized depth-6 configuration, exhibited clear overfitting (training $R^{2}=0.335$ versus test $R^{2}=0.248$ -- a test-set result no better, and in fact slightly worse, than the original 14-feature model); reducing tree depth and adding regularization was necessary to convert the richer feature set into a genuine test-set improvement rather than memorization of training-set noise. This ablation is reported quantitatively in Chapter~4.
+
+To evaluate the goodness of fit of each trained model, the coefficient of determination was computed as shown in Equation~\ref{eq:r2}:
+
+\begin{equation}
+R^{2} = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^{2}}{\sum_{i=1}^{n} (y_i - \bar{y})^{2}}
+\label{eq:r2}
+\end{equation}
+
+\noindent where $y_i$ is the actual observed power output, $\hat{y}_i$ is the value predicted by the model, $\bar{y}$ is the mean of the observed values, and $n$ is the number of samples in the test set. The results obtained for both models using this and other regression metrics are presented and discussed in Chapter~4.
+
+\section{Explainability with SHAP}
+
+To make the nowcasting model's outputs interpretable to plant operators, the SHAP framework \cite{lundberg2017unified} was integrated into the analysis pipeline. For a given prediction $f(x)$, SHAP decomposes the output into an additive sum of feature contributions, as expressed in Equation~\ref{eq:shap}:
+
+\begin{equation}
+f(x) = \phi_{0} + \sum_{j=1}^{M} \phi_{j}
+\label{eq:shap}
+\end{equation}
+
+\noindent where $\phi_{0}$ is the base value (the average model output over the training set), $\phi_{j}$ is the Shapley value representing the contribution of feature $j$ to the specific prediction, and $M$ is the total number of input features. A \texttt{shap.TreeExplainer} is applied to a 1000-row random sample of the nowcasting model's test set, producing two complementary artifacts: a global \emph{summary plot}, which ranks all features by their average impact on model output across the sample, and a local \emph{waterfall plot} for a single representative high-output midday instance, which breaks down step by step how each feature pushed that specific prediction above the average expected output (Figure~\ref{fig:shap}). Both plots are generated offline and served to the dashboard as static images through the FastAPI backend's \texttt{/static} endpoint, rather than being recomputed on every request; this keeps the live API lightweight while still giving operators a concrete, trustworthy account of what the short-term model has learned. The day-ahead model is intentionally not run through the same instance-level SHAP pipeline in the current system, since its comparatively low accuracy (see Chapter~4) means that explaining its individual predictions in the same depth would be of limited operational value until the underlying forecasting performance is improved further. Nonetheless, its native XGBoost feature-importance scores were inspected as a lighter-weight, global diagnostic: they confirm that \texttt{clear\_sky\_ghi} is by a wide margin the single most influential feature (importance $\approx 0.29$, nearly double the second-ranked \texttt{hour\_cos} at $\approx 0.19$), providing quantitative evidence that the astronomically-grounded Clear Sky GHI feature is doing the majority of the day-ahead model's predictive work.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth, height=0.8\textheight, keepaspectratio]{shap_waterfall.png}
+\caption{SHAP waterfall plot illustrating the contribution of individual features to a single high-output midday prediction of the short-term nowcasting model}
+\label{fig:shap}
+\end{figure}
+
+\section{Dashboard and Decision Support Interface}
+
+The React-based dashboard, shown in Figures~\ref{fig:dashboard} and~\ref{fig:dashboard2}, is organized into four navigable pages: (i) \emph{Live Monitoring} (Figure~\ref{fig:dashboard}), showing the day-ahead 48-hour power generation curve rendered using Recharts, together with four key-performance-indicator cards -- of which \emph{Current Output} and \emph{Today's Expected Yield} are computed directly from the live forecast data, while \emph{7-Day Average} and \emph{System Reliability} are, in the current MVP, illustrative placeholder values pending a dedicated historical-statistics and system-health backend endpoint; (ii) \emph{AI Analysis}, an explainability page that displays the SHAP global summary and local waterfall plots served from the backend's \texttt{/static} endpoint, alongside a plain-language explanation of what drives the nowcasting model's predictions; (iii) \emph{Historical Reports} (Figure~\ref{fig:dashboard2}), allowing operators to inspect aggregated actual generation over the last week, month, or year; and (iv) \emph{Settings}, a B2B-SaaS-style configuration surface covering model management, notification thresholds, and system/API details. In the present MVP, the Settings page's retraining button, deviation/cloud-cover alert toggles, and API-key management are UI-level mockups of the intended SaaS functionality -- illustrating the target user experience -- and are not yet wired to live retraining, alerting, or authentication backends. The interface was designed following B2B SaaS conventions, with a clean, data-dense layout suitable for professional energy management users, and supports both Turkish and English through the integrated i18next module, allowing the same deployment to serve operators in different regions without additional development effort.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth, height=0.8\textheight, keepaspectratio]{dashboard_ui.png}
+\caption{Web-based dashboard interface -- Live Monitoring page, showing the 48-hour forecast curve and key-performance-indicator cards}
+\label{fig:dashboard}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth, height=0.8\textheight, keepaspectratio]{dashboard_ui_2.png}
+\caption{Web-based dashboard interface -- Historical Reports page, showing the 1-month daily aggregated generation trend derived from \texttt{processed\_data.csv}, with per-day tooltip detail}
+\label{fig:dashboard2}
+\end{figure}
+
+\section{Development and Deployment Environment}
+
+The backend was developed and tested using Python virtual environments to isolate project dependencies, with the FastAPI application served locally during development using Uvicorn as the ASGI server. The frontend was developed using Node.js and the Vite development server, which provided hot-module reloading for rapid iteration on the dashboard's user interface. Version control and iterative development practices were followed throughout the project to track changes to both the machine learning pipeline and the web application codebase.
+
+
+\chapter{Results and Discussion}
+
+\section{Model Performance Evaluation}
+
+Both the nowcasting and day-ahead models were evaluated on their respective held-out, chronologically-split test sets using standard regression metrics: the coefficient of determination ($R^{2}$), Root Mean Squared Error (RMSE), and Mean Absolute Error (MAE). For the nowcasting model, the test set spans 556{,}122 fifteen-minute records (from 2021-12-07 to 2022-04-23), evaluated against a persistence baseline and a linear regression baseline trained on the same feature set. Table~\ref{tab:results} summarizes and directly contrasts the performance of the two forecasting horizons.
+
+\begin{table}[h]
+\centering
+\caption{Performance comparison between the two forecasting horizons on their respective test sets (full test set, all hours)}
+\label{tab:results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Uses Lag Features?} & \textbf{$R^{2}$} & \textbf{RMSE (kW)} & \textbf{MAE (kW)} \\
+\hline
+Persistence (nowcasting baseline) & Yes (naive) & 0.9559 & 2.0613 & 0.6381 \\
+Linear Regression (nowcasting baseline) & Yes & 0.9611 & 1.9359 & 0.6683 \\
+\textbf{Nowcasting (XGBoost, proposed)} & Yes & \textbf{0.9642} & \textbf{1.8573} & \textbf{0.5554} \\
+\hline
+\textbf{Day-Ahead (XGBoost, 48-hour, proposed)} & No (excluded by design) & \textbf{0.3041} & \textbf{8.1851} & \textbf{3.3760} \\
+\hline
+\end{tabular}}
+\end{table}
+
+As shown in Table~\ref{tab:results}, the nowcasting XGBoost model achieved an $R^{2}$ of 0.9642, only marginally ahead of the linear regression baseline (0.9611) and the naive persistence baseline (0.9559). This is consistent with findings reported by Das et al. \cite{das2018forecasting}, who observed the growing dominance of ensemble learning methods over classical linear approaches in photovoltaic power forecasting, and with Phan et al. \cite{phan2021xgboost}, who similarly reported strong XGBoost performance when numerical weather prediction data is available as input; nonetheless, the narrow margin over even a naive persistence baseline is itself an important diagnostic. It confirms that at the 15-minute nowcasting horizon, solar generation is a strongly autocorrelated signal -- simply assuming "the next reading will resemble the last one" already explains 95.6\% of the variance -- and that the lag/rolling features are doing the great majority of the predictive work, with XGBoost's non-linear modeling of weather and time features contributing a comparatively small additional gain. (Restricting evaluation to daylight hours only, i.e.\ \texttt{Power}\,$>0$, yields a consistent ordering -- XGBoost $R^{2}=0.9598$ versus linear regression $0.9566$ and persistence $0.9506$ -- confirming this pattern is not an artifact of the many zero-valued night-time readings in the full test set.) The rounded figures $R^{2}=0.96$, RMSE $=1.85$, MAE $=0.55$ reported in the abstract and served live via the \texttt{/api/metrics} endpoint correspond to this nowcasting model's full-test-set performance.
+
+The day-ahead model, evaluated with the same chronological-split methodology but with all power-based lag/rolling features deliberately excluded, was developed iteratively rather than in a single step, and this iteration is itself reported as an ablation study in Table~\ref{tab:day_ahead_ablation}: an initial 14-feature version (cyclical time and raw weather variables only) achieved $R^{2}=0.2658$; adding the 19 new Clear Sky GHI and weather-trend features while keeping the nowcasting model's original unregularized hyperparameters (maximum depth 6) \emph{increased} training-set fit (train $R^{2}=0.3349$) but caused the test-set score to \emph{fall} to $R^{2}=0.2481$ -- textbook overfitting, in which the additional degrees of freedom allowed the model to memorize noise (e.g., in the highly correlated pairs of 3-hour/6-hour weather rolling means) rather than learn generalizable structure; finally, reducing the maximum tree depth to 4 and adding L1/L2 regularization ($\text{reg\_alpha}=0.5$, $\text{reg\_lambda}=3.0$) resolved the overfitting and yielded the final, reported day-ahead performance of $R^{2}=0.3041$ (RMSE $=8.1851$, MAE $=3.3760$) -- a 14\% relative improvement in $R^{2}$ over the original 14-feature model.
+
+\begin{table}[h]
+\centering
+\caption{Day-ahead model ablation: effect of feature expansion and regularization}
+\label{tab:day_ahead_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{Features} & \textbf{Max Depth} & \textbf{Regularization} & \textbf{Test $R^{2}$} \\
+\hline
+v1: cyclical time + raw weather only & 14 & 6 & None & 0.2658 \\
+v2: v1 + Clear Sky GHI + weather trends (unregularized) & 33 & 6 & None & 0.2481 (train $R^2{=}0.3349$, overfit) \\
+\textbf{v3: v2 + reduced depth + L1/L2 regularization (final)} & \textbf{33} & \textbf{4} & \textbf{reg\_alpha=0.5, reg\_lambda=3.0} & \textbf{0.3041} \\
+\hline
+\end{tabular}}
+\end{table}
+
+This is not a modeling failure but the expected and honestly reported consequence of the task itself: 48 hours ahead of time, no real generation history exists to lean on, so the model must infer power output purely from a numerical weather forecast and its own astronomical/physical context, a fundamentally harder regression problem -- and, as the nowcasting comparison above demonstrates, one where even a strong baseline built \emph{with} lag access would be expected to perform far better than any model built \emph{without} it.
+
+\section{Interpreting the Nowcasting vs.\ Day-Ahead Gap}
+
+The pronounced, though now narrower, gap between $R^{2}=0.96$ (nowcasting) and $R^{2}=0.3041$ (day-ahead) is, in the view of this thesis, one of its most informative results. The high accuracy of the nowcasting model demonstrates the power of local, recent sensor/generation data (the lag features) for short-horizon prediction -- but it also serves as a cautionary benchmark: had the day-ahead model been trained with the same lag features (e.g., by naively reusing today's pipeline for a 48-hour target), it would either be structurally invalid for real deployment (those lag values do not exist at prediction time) or, if approximated using nearby future values during training, would suffer from \emph{data leakage} that inflates offline metrics without any corresponding real-world benefit. The day-ahead ablation in Table~\ref{tab:day_ahead_ablation} shows that even legitimate, leakage-free feature engineering is not automatically beneficial: naively adding 19 new features without adjusting model capacity made test-set performance \emph{worse}, and only the combined discipline of physically-grounded features \emph{and} matching regularization produced a genuine improvement. By contrast, the remaining gap to the nowcasting model's performance transparently exposes the genuine meteorological uncertainty inherent in long-horizon, purely exogenous solar forecasting: numerical weather predictions themselves become less certain at longer lead times, and that uncertainty propagates directly into the power forecast regardless of how well-engineered the downstream features are. Reporting all three configurations side by side, rather than presenting only the final, most favorable day-ahead score, reflects the deliberately transparent, scientifically honest evaluation approach adopted throughout this project.
+
+\section{Explainability Analysis}
+
+The SHAP-based explanation module, illustrated previously in Figure~\ref{fig:shap}, was applied to the nowcasting model and consistently identified the recent-generation lag features (particularly \texttt{lag\_15min}) as the single most influential predictor, followed by cyclical time-of-day encoding and weather variables such as air temperature and relative humidity. This aligns with the quantitative finding above: the model relies most heavily on "how much power was just produced," using time of day and weather to fine-tune that baseline expectation. The waterfall plot in Figure~\ref{fig:shap} breaks down, step by step, what drove one specific high-output midday prediction. These findings confirm that the model has learned physically plausible relationships rather than spurious correlations, which is an important qualitative validation step that would not have been possible without the integration of SHAP, and reinforces the value of embedding XAI techniques into operational forecasting systems, as advocated by Machlev et al. \cite{machlev2022explainable}. Because the day-ahead model still performs considerably below the nowcasting model, explaining its individual predictions with the same instance-level SHAP depth was deemed premature; however, its native XGBoost feature-importance ranking was inspected as a global diagnostic and is itself an important explainability result: \texttt{clear\_sky\_ghi} ranks first by a wide margin (importance $\approx 0.29$), ahead of \texttt{hour\_cos} ($\approx 0.19$), an \texttt{AirTemperature} trend feature ($\approx 0.10$), and relative humidity ($\approx 0.10$). This provides direct, quantitative evidence that the astronomical, physically-grounded Clear Sky GHI feature -- rather than any single raw weather variable -- is doing the majority of the day-ahead model's predictive work, reinforcing the broader principle that encoding known physical constraints can be as valuable to a machine learning model as adding more raw data.
+
+\section{Discussion}
+
+The combination of a high-accuracy, explainable nowcasting model and a transparently-reported, weaker day-ahead model distinguishes the proposed system from many purely accuracy-focused forecasting tools discussed in Chapter~2, most of which report a single headline metric without decomposing it by forecast horizon or feature availability. From a practical standpoint, the ability to present operators with a clear, visual breakdown of why a nowcast is high or low (Figure~\ref{fig:shap}) directly addresses the trust gap identified by Adadi and Berrada \cite{adadi2018peeking} and Gunning and Aha \cite{gunning2019xai} as a key barrier to AI adoption in operational settings, and reflects the broader call for explainability in power system applications made by Machlev et al. \cite{machlev2022explainable}. Furthermore, the system's multi-language, B2B-oriented dashboard supports its potential applicability across multiple solar plant operators and regional markets.
+
+Certain limitations should nonetheless be acknowledged. First, the day-ahead model's accuracy is still inherently bounded by the quality and resolution of the weather forecast data supplied by Open-Meteo; systematic errors in the underlying NWP model propagate directly into the power generation forecast, and while the Clear Sky GHI feature now provides a physically-grounded astronomical ceiling, it does not itself correct for errors in the cloud/temperature forecast that determine how far below that ceiling actual generation will fall. Second, neither model explicitly accounts for site-specific degradation effects such as panel soiling or partial shading, which may cause forecasts to deviate from actual output at specific installations over time. Third, even after the feature and regularization improvements described above, the day-ahead model's $R^{2}$ of 0.3041 means its current practical utility is best understood as directional/trend guidance rather than a precise operational forecast, and this distinction should be communicated clearly to operators using the dashboard. Fourth, the day-ahead model's explainability currently rests on global XGBoost feature importance rather than instance-level SHAP explanations, which limits an operator's ability to understand any single 48-hour forecast in the same depth afforded for nowcasts. Finally, the reported results are based on the data available for the campus/sites considered in this study, and further validation across a broader range of geographic locations and climate zones would be required before the system could be considered fully generalizable.
+
+\chapter{Conclusion}
+
+This report presented the design, implementation, and evaluation of a Multi-Horizon, Explainable AI Based Solar Energy Forecasting and Decision Support System. Rather than relying on a single forecasting model for every use case, the system deliberately trains and maintains two purpose-built XGBoost regressors -- a short-term nowcasting model that exploits the plant's own recent generation history, and a 48-hour day-ahead model that relies exclusively on exogenous Open-Meteo weather forecasts -- and pairs the nowcasting model with a SHAP-based explainability layer that makes its predictions transparent and actionable for solar plant operators. The forecasting engines and explanation artifacts were exposed through a FastAPI backend and presented to end users via a modern, multi-language React dashboard designed according to B2B SaaS principles, supporting live monitoring, AI-driven explanation, and historical performance reporting.
+
+Experimental evaluation demonstrated a clear and instructive contrast between the two horizons. The nowcasting model achieved strong predictive performance ($R^{2} = 0.9642$, RMSE $= 1.8573$, MAE $= 0.5554$ on the full test set; reported as $R^{2}=0.96$, RMSE$=1.85$, MAE$=0.55$ in the abstract and live API), only marginally ahead of a naive persistence baseline ($R^{2}=0.9559$) and a linear regression baseline ($R^{2}=0.9611$) trained on the same features -- itself a meaningful finding, since it reveals that most of this accuracy stems from the lag/rolling features rather than from XGBoost's non-linear modeling capacity per se. The day-ahead model, evaluated with the same rigorous chronological-split methodology but stripped of all power-based lag/rolling features to avoid data leakage, was substantially improved during this work through the addition of two leakage-free, physically-motivated feature groups -- a \texttt{pvlib}-derived Clear Sky GHI feature and weather-only rolling/trend features -- raising $R^{2}$ from an initial 0.2658 to a final 0.3041 (RMSE $=8.1851$, MAE $=3.3760$), a 14\% relative improvement. This improvement was not immediate: expanding the feature set from 14 to 33 features while keeping the original unregularized hyperparameters initially caused the test-set score to \emph{worsen} (to $R^{2}=0.2481$, despite a higher training-set $R^{2}=0.3349$), a clear case of overfitting that was only resolved by reducing maximum tree depth and adding L1/L2 regularization. Rather than obscuring any of these findings, this thesis treats the full ablation, together with the remaining gap to the nowcasting model, as central and scientifically valuable results: together they isolate how much of the nowcasting model's accuracy stems from short-term persistence in the generation signal itself, demonstrate that naively adding features is not sufficient without matching regularization, and transparently quantify the genuine difficulty of forecasting solar power 48 hours ahead from weather data alone, under real meteorological uncertainty. Beyond raw accuracy, the integration of SHAP-based explanations for the nowcasting model, together with the global feature-importance analysis of the day-ahead model -- which confirmed Clear Sky GHI as its single most influential feature -- was shown to produce physically plausible and operator-interpretable justifications for the system's predictions, directly addressing the trust and transparency concerns that are frequently cited as barriers to the adoption of machine learning systems in the energy sector.
+
+From an academic perspective, this project contributes a practical demonstration of how explainable AI techniques can be embedded into an end-to-end, production-oriented forecasting pipeline, and, just as importantly, how a multi-horizon architecture can be evaluated and reported honestly rather than collapsed into a single, potentially misleading headline metric. From a practical perspective, the resulting system offers solar plant operators a tool that not only predicts future power generation at two complementary horizons but also helps them understand, and where appropriate question, the reasoning behind the short-term predictions -- while being explicit about the current limits of longer-horizon planning.
+
+Building on the Clear Sky GHI and weather-trend features now integrated into the day-ahead model, three further directions for future work are identified, aimed at continuing to narrow the remaining gap to the nowcasting model's performance. First, \emph{multi-API weather ensembling} could be explored: rather than depending on Open-Meteo as a single weather provider, forecasts from multiple independent numerical weather prediction sources could be combined into an ensemble, reducing the day-ahead model's sensitivity to any single provider's forecast errors and yielding an implicit, inter-provider measure of forecast uncertainty. Second, a \emph{recursive forecasting architecture} could be developed, in which the day-ahead model's own predictions for earlier steps within the 48-hour horizon are fed back as pseudo-lag features for later steps, partially recovering the short-term persistence signal that the nowcasting model exploits but which the current, purely exogenous day-ahead formulation cannot access. Third, an \emph{interactive "what-if" scenario simulation} could be added to the dashboard, allowing operators to manually perturb input weather variables (for example, simulating an increase in cloud cover or a temperature shift) and observe the resulting change in the day-ahead forecast in real time, turning the system's explainability layer into a forward-looking planning tool rather than a purely retrospective one.
+
+
+%%%% Bibliography %%%%
+%% Burası referans bölümünü otomatik olarak oluşturacak. Burada bir değişiklik yapmayın.
+\bibliographystyle{IEEEtran}
+\bibliography{references} %thesis.bib
+\end{document}

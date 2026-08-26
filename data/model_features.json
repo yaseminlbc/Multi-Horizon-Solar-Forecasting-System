@@ -1,0 +1,26 @@
+{
+  "feature_columns": [
+    "CampusKey",
+    "SiteKey",
+    "ApparentTemperature",
+    "AirTemperature",
+    "DewPointTemperature",
+    "RelativeHumidity",
+    "WindSpeed",
+    "WindDirection",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "month_sin",
+    "month_cos",
+    "dayofweek_sin",
+    "dayofweek_cos",
+    "lag_15min",
+    "lag_1h",
+    "lag_24h",
+    "rolling_mean_1h",
+    "rolling_mean_3h"
+  ],
+  "target": "Power"
+}
